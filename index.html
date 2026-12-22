@@ -5,49 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ChatFlow — AI Website Assistant &amp; Lead Capture Demo</title>
 <meta name="description" content="ChatFlow is a website assistant demo for small businesses: it answers customer questions instantly, qualifies leads with budget and urgency, scores them hot/warm/cold, and hands the owner a ready-to-call lead list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip-link" href="#demo">Skip to live demo</a>
 <header class="topbar">
-  <div class="brand"><span class="logo">C</span><div><strong>ChatFlow</strong><small>AI website assistant · lead capture</small></div></div>
-  <nav>
-    <a href="#demo">Live demo</a><a href="#dashboard">Owner dashboard</a><a href="#customise">Customise</a><a href="#embed">Embed</a>
-  </nav>
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="ChatFlow home"><span class="logo" aria-hidden="true">C</span><span><strong>ChatFlow</strong><small>AI website assistant · lead capture</small></span></a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="mainNav" aria-label="Main">
+      <a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#dashboard">Owner dashboard</a><a href="#customise">Customise</a><a href="#embed">Embed</a>
+      <a class="nav-cta" href="#demo">Try the demo</a>
+    </nav>
+  </div>
 </header>
 
+<div class="hero-wrap" id="top">
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">FOR SMALL BUSINESSES THAT MISS ENQUIRIES AFTER HOURS</p>
+    <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> FOR SMALL BUSINESSES THAT MISS ENQUIRIES AFTER HOURS</p>
     <h1>Your website answers, qualifies and captures the lead — <em>while you sleep.</em></h1>
-    <p class="lede">ChatFlow sits on a small-business website, answers the questions customers actually ask (price, hours, location, booking), then asks the three questions that matter — what they need, how urgent it is, and their budget — and scores every lead hot, warm or cold for the owner.</p>
+    <p class="lede">ChatFlow sits on a small-business website, answers the questions customers actually ask (price, hours, location, booking), then asks the questions that matter — what they need, how urgent it is, when suits them and their budget — and scores every lead hot, warm or cold for the owner.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-light" href="#demo">▶ Try the live demo</a>
+      <a class="btn btn-ghost-light" href="#dashboard">See the owner dashboard</a>
+    </div>
     <div class="hero-stats">
       <div><strong id="heroAnswered">0</strong><span>questions answered in this demo</span></div>
       <div><strong id="heroLeads">0</strong><span>leads captured</span></div>
       <div><strong>&lt; 1s</strong><span>reply time, 24/7</span></div>
     </div>
-    <p class="hero-note">Try it: pick a business below, then ask “How much is it?”, “Are you open on Saturday?” or tap <b>Book / get a quote</b> and complete the lead flow.</p>
+    <ul class="trust-row" aria-label="Highlights">
+      <li>✓ Answers from your own prices &amp; FAQs</li>
+      <li>✓ No contact form, no missed enquiry</li>
+      <li>✓ Human handoff when it matters</li>
+    </ul>
   </div>
   <div class="hero-card" aria-hidden="true">
-    <div class="mini-head"><span class="dot"></span> SmileCare Dental is online</div>
+    <div class="mini-head"><span class="dot"></span> SmileCare Dental is online <span class="mini-badge">24/7</span></div>
     <div class="mini-bubble bot">Hi! I can help with prices, opening hours and booking. What do you need today?</div>
     <div class="mini-bubble user">How much is teeth whitening?</div>
     <div class="mini-bubble bot">Teeth whitening is £249 and takes about 60 minutes. Would you like me to take your details so the team can book you in?</div>
-    <div class="mini-lead">🔥 Hot lead captured · Budget £200+ · This week</div>
+    <div class="mini-chips"><span>Book / get a quote</span><span>Prices</span><span>Opening hours</span></div>
+    <div class="mini-lead">🔥 Hot lead captured · Score 88 · Budget £200+ · This week</div>
   </div>
 </section>
+</div>
 
 <main>
 <section id="demo" class="section">
   <div class="section-head">
-    <h2>1 · Live demo — talk to the assistant</h2>
-    <p>Four fictional businesses, each with its own services, prices and FAQs. The assistant matches customer wording to intents, not just exact keywords.</p>
+    <p class="kicker">Step 1 · Customer view</p>
+    <h2>Live demo — talk to the assistant</h2>
+    <p>Four fictional businesses, each with its own services, prices and FAQs. The assistant matches customer wording to intents, not just exact keywords. Pick a business, then ask “How much is it?”, “Are you open on Saturday?” or tap <b>Book / get a quote</b>.</p>
   </div>
-  <div class="preset-row" id="presetRow" role="tablist" aria-label="Choose a demo business"></div>
+  <div class="preset-row" id="presetRow" role="group" aria-label="Choose a demo business"></div>
 
   <div class="demo-grid">
     <div class="browser-mock">
-      <div class="browser-bar"><span></span><span></span><span></span><div class="url" id="mockUrl">smilecare-dental.example</div></div>
+      <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><div class="url" id="mockUrl">smilecare-dental.example</div></div>
       <div class="mock-site">
+        <p class="mock-eyebrow" id="mockIndustry">Dental clinic</p>
         <h3 id="mockName">SmileCare Dental</h3>
         <p id="mockTagline">Gentle, modern dentistry in the heart of town.</p>
         <ul id="mockServices" class="mock-services"></ul>
@@ -55,15 +76,16 @@
       </div>
       <div class="chat-widget" id="chatWidget">
         <div class="chat-head">
-          <div class="avatar" id="chatAvatar">S</div>
-          <div><strong id="chatTitle">SmileCare Assistant</strong><small><span class="online-dot"></span> Online · replies instantly</small></div>
+          <div class="avatar" id="chatAvatar" aria-hidden="true">S</div>
+          <div class="chat-title"><strong id="chatTitle">SmileCare Assistant</strong><small><span class="online-dot" aria-hidden="true"></span> Online · replies instantly</small></div>
           <button type="button" class="ghost-btn" id="restartChat">Restart</button>
         </div>
-        <div class="chat-log" id="chatLog" aria-live="polite"></div>
-        <div class="quick-row" id="quickRow"></div>
+        <div class="chat-log" id="chatLog" aria-live="polite" aria-label="Chat conversation"></div>
+        <div class="quick-row" id="quickRow" aria-label="Suggested replies"></div>
         <form class="chat-form" id="chatForm">
+          <label class="sr-only" for="chatInput">Type your message</label>
           <input id="chatInput" type="text" placeholder="Ask about price, hours, location…" autocomplete="off" maxlength="300">
-          <button type="submit" id="sendBtn">Send</button>
+          <button type="submit" id="sendBtn" aria-label="Send message">Send</button>
         </form>
       </div>
     </div>
@@ -77,17 +99,40 @@
         <li><b>Budget fit</b> — matched against the service price.</li>
         <li><b>Contact given</b> — a reachable phone or email.</li>
       </ul>
-      <p class="muted">70–100 = 🔥 Hot · 45–69 = Warm · under 45 = Cold. The owner sees the score before calling, so hot leads get called first.</p>
+      <div class="score-scale" aria-hidden="true"><span class="hot">🔥 Hot 70–100</span><span class="warm">Warm 45–69</span><span class="cold">Cold &lt;45</span></div>
+      <p class="muted">The owner sees the score before calling, so hot leads get called first — while they are still ready to buy.</p>
       <h3>Last lead captured</h3>
       <div id="lastLead" class="last-lead">No lead yet in this session — complete the “Book / get a quote” flow and it will appear here and in the dashboard.</div>
     </aside>
   </div>
 </section>
 
+<section id="how" class="section section-alt">
+  <div class="section-head">
+    <p class="kicker">Why it converts</p>
+    <h2>From anonymous visitor to ready-to-call lead</h2>
+    <p>Static contact forms ask for everything up front and lose most visitors. ChatFlow helps first, qualifies naturally in conversation, and only asks for contact details at the moment of highest intent.</p>
+  </div>
+  <div class="steps-grid">
+    <article class="step-card"><span class="step-num">1</span><h3>Answers instantly, 24/7</h3><p>Prices, hours, location and FAQs answered from the business's own information — including evenings and weekends, when most enquiries are lost.</p></article>
+    <article class="step-card"><span class="step-num">2</span><h3>Qualifies without a form</h3><p>Service, urgency, preferred time and budget are collected as a natural conversation with tap-to-answer chips — two or three questions, not a ten-field form.</p></article>
+    <article class="step-card"><span class="step-num">3</span><h3>Hands over a scored lead</h3><p>The owner gets name, contact, need and a hot/warm/cold score, ready to call in priority order. Unanswered questions are logged, never silently lost.</p></article>
+  </div>
+  <div class="features-grid">
+    <article class="feature"><h3>💬 Suggested replies</h3><p>One-tap chips guide visitors who don't know what to type, keeping the conversation moving on mobile.</p></article>
+    <article class="feature"><h3>🤝 Human handoff</h3><p>Complex or sensitive questions route to a real person with the full conversation context — no starting over.</p></article>
+    <article class="feature"><h3>🌙 After-hours mode</h3><p>The assistant is honest that the team is away, still answers questions, and captures the lead for first thing in the morning.</p></article>
+    <article class="feature"><h3>📊 Owner analytics</h3><p>What customers ask most, answer rate and unanswered questions show exactly what to teach the assistant next.</p></article>
+    <article class="feature"><h3>🎨 Matches your brand</h3><p>Name, greeting and accent colour are configurable per business — try it in the Customise section below.</p></article>
+    <article class="feature"><h3>⚡ One-snippet install</h3><p>A single script tag before the closing body tag. No redesign, no plugin conflict, works on Webflow, WordPress or plain HTML.</p></article>
+  </div>
+</section>
+
 <section id="dashboard" class="section">
   <div class="section-head">
-    <h2>2 · Owner dashboard</h2>
-    <p>What the business owner sees: every captured lead scored and ready to call, what customers ask most, and the questions the assistant could not answer yet.</p>
+    <p class="kicker">Step 2 · Owner view</p>
+    <h2>Owner dashboard</h2>
+    <p>What the business owner sees: every captured lead scored and ready to call, what customers ask most, and the questions the assistant could not answer yet. Update a lead's status as you work it.</p>
   </div>
   <div class="stat-grid">
     <div class="stat"><span>Questions answered</span><strong id="statAnswered">0</strong></div>
@@ -98,29 +143,43 @@
   <div class="dash-grid">
     <div class="card">
       <div class="card-head"><h3>Captured leads</h3>
-        <div><button type="button" class="small-btn" id="exportCsv">Export CSV</button>
+        <div class="card-actions"><button type="button" class="small-btn" id="exportCsv">Export CSV</button>
         <button type="button" class="small-btn danger" id="clearLeads">Clear</button></div>
       </div>
+      <div class="lead-tools">
+        <label class="sr-only" for="leadSearch">Search leads</label>
+        <input id="leadSearch" type="search" placeholder="Search name, service, contact…" autocomplete="off">
+        <label class="sr-only" for="leadFilter">Filter leads</label>
+        <select id="leadFilter">
+          <option value="all">All leads</option>
+          <option value="hot">🔥 Hot only</option>
+          <option value="New">Status: New</option>
+          <option value="Contacted">Status: Contacted</option>
+          <option value="Booked">Status: Booked</option>
+          <option value="Lost">Status: Lost</option>
+        </select>
+      </div>
       <div class="table-wrap"><table>
-        <thead><tr><th>Lead</th><th>Needs</th><th>Urgency</th><th>Budget</th><th>Score</th><th>When</th></tr></thead>
+        <thead><tr><th>Lead</th><th>Needs</th><th>Urgency</th><th>Budget</th><th>Score</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
         <tbody id="leadRows"></tbody>
       </table></div>
       <p class="muted" id="leadEmpty">No leads yet.</p>
     </div>
     <div class="card">
       <h3>What customers ask most</h3>
-      <canvas id="intentChart" width="520" height="260" aria-label="Bar chart of question topics"></canvas>
+      <canvas id="intentChart" width="520" height="260" role="img" aria-label="Bar chart of question topics"></canvas>
       <h3>Unanswered questions</h3>
-      <p class="muted">Teach the assistant below and these get answered next time — nothing is silently lost.</p>
+      <p class="muted">Tap a question to teach the assistant the answer — next time it replies instantly. Nothing is silently lost.</p>
       <ul id="unansweredList" class="plain-list"></ul>
     </div>
   </div>
 </section>
 
-<section id="customise" class="section">
+<section id="customise" class="section section-alt">
   <div class="section-head">
-    <h2>3 · Customise it for a real business</h2>
-    <p>Change the name, greeting and colour, teach it a new FAQ, and watch the widget update live. Settings and leads are saved in your browser.</p>
+    <p class="kicker">Step 3 · Make it yours</p>
+    <h2>Customise it for a real business</h2>
+    <p>Change the name, greeting and colour, teach it a new FAQ, and watch the widget update live. Settings, FAQs and leads are saved in your browser.</p>
   </div>
   <div class="dash-grid">
     <div class="card">
@@ -128,12 +187,12 @@
       <label>Business name <input id="setName" type="text" maxlength="60"></label>
       <label>Greeting message <textarea id="setGreeting" rows="3" maxlength="240"></textarea></label>
       <label>Accent colour <input id="setAccent" type="color"></label>
-      <label class="check"><input id="setLeadCapture" type="checkbox"> Lead capture flow (service → urgency → budget → contact)</label>
+      <label class="check"><input id="setLeadCapture" type="checkbox"> Lead capture flow (service → urgency → preferred time → budget → contact)</label>
       <label class="check"><input id="setAfterHours" type="checkbox"> After-hours mode (assistant says the team is away but still captures leads)</label>
       <button type="button" class="primary-btn" id="applySettings">Apply &amp; restart chat</button>
       <p class="muted" id="settingsMsg" role="status"></p>
     </div>
-    <div class="card">
+    <div class="card" id="teachCard">
       <h3>Teach a new FAQ</h3>
       <label>Customer might ask… <input id="faqQuestion" type="text" placeholder="Do you offer gift vouchers?" maxlength="120"></label>
       <label>Assistant should answer… <textarea id="faqAnswer" rows="3" placeholder="Yes — gift vouchers from £25, available in store and by email." maxlength="400"></textarea></label>
@@ -147,11 +206,12 @@
 
 <section id="embed" class="section">
   <div class="section-head">
-    <h2>4 · Put it on a website</h2>
+    <p class="kicker">Step 4 · Go live</p>
+    <h2>Put it on a website</h2>
     <p>One snippet before the closing body tag. This demo generates the snippet from your settings above — in production it loads the hosted widget with the same configuration.</p>
   </div>
   <div class="card">
-    <pre id="embedCode" class="code"></pre>
+    <pre id="embedCode" class="code" tabindex="0" aria-label="Embed snippet"></pre>
     <div class="row-btns">
       <button type="button" class="primary-btn" id="copyEmbed">Copy embed snippet</button>
       <button type="button" class="small-btn" id="copyTranscript">Copy chat transcript</button>
@@ -159,11 +219,30 @@
     </div>
     <p class="muted" id="embedMsg" role="status"></p>
   </div>
+
+  <div class="faq-wrap">
+    <h2>Common questions</h2>
+    <details><summary>Is this a real AI, or a script?</summary><p>This demo runs a rule-based intent engine entirely in your browser — no server, no API key — so every answer is predictable and testable. In production the same widget connects to an LLM trained on the business's own pages, with this guided flow as the safe fallback for booking and lead capture.</p></details>
+    <details><summary>What happens when the assistant doesn't know an answer?</summary><p>It says so honestly, logs the question in the owner dashboard, and offers the phone number plus lead capture. The owner teaches the answer once, and the assistant replies instantly next time.</p></details>
+    <details><summary>How is the lead score calculated?</summary><p>Urgency (up to 40 points), budget fit against the service price (up to 35) and a valid contact (25). 70+ is hot, 45–69 warm, under 45 cold — so the owner calls the readiest buyers first.</p></details>
+    <details><summary>Can it work after hours?</summary><p>Yes. After-hours mode tells visitors the team is away, still answers price/hours/location questions, captures their details, and the owner follows up first thing.</p></details>
+  </div>
+
+  <div class="cta-band">
+    <div>
+      <h2>Want this assistant on your website?</h2>
+      <p>FlowCraft builds conversion-focused Webflow websites with booking, lead capture and AI assistance built in — ready-made for small businesses.</p>
+    </div>
+    <a class="btn btn-light" href="https://flowcraftagency.webflow.io" target="_blank" rel="noopener">Visit FlowCraft Agency →</a>
+  </div>
 </section>
 </main>
 
 <footer>
-  <p>ChatFlow demo by <strong>Salehin Shahed</strong> — FlowCraft Agency. Pure HTML, CSS and JavaScript: no framework, no server, no API key. In production the same widget connects to an LLM trained on the business's own pages, with this rule-based flow as the safe fallback.</p>
+  <div class="footer-inner">
+    <p><strong>ChatFlow</strong> demo by <strong>Salehin Shahed</strong> — FlowCraft Agency.</p>
+    <p>Pure HTML, CSS and JavaScript: no framework, no server, no API key. In production the same widget connects to an LLM trained on the business's own pages, with this rule-based flow as the safe fallback.</p>
+  </div>
 </footer>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>

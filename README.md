@@ -2,7 +2,7 @@
 
 A website assistant demo for small businesses: it answers the questions
 customers actually ask (price, opening hours, location, services), then runs a
-short qualification flow — **service → urgency → budget → name → contact** —
+short qualification flow — **service → urgency → preferred time → budget → name → contact** —
 and scores every captured lead **hot / warm / cold** so the owner calls the
 best leads first.
 
@@ -18,10 +18,14 @@ best leads first.
 - **Lead qualification flow** with quick-reply chips, validation (real email
   or phone required), and a transparent 0–100 score: urgency (40) + budget
   fit against the service price (35) + valid contact (25).
-- **Owner dashboard** — captured leads table with score badges, questions
-  answered, answer rate, a hand-drawn canvas chart of what customers ask
-  most, CSV export, and an **unanswered-questions log** so nothing a customer
-  asks is silently lost.
+- **Owner dashboard** — captured leads with score badges, search/filter, a
+  New → Contacted → Booked → Lost status pipeline, tap-to-call/email contacts,
+  questions answered, answer rate, a HiDPI canvas chart of what customers ask
+  most, CSV export, and an **unanswered-questions log** (tap one to teach the
+  answer) so nothing a customer asks is silently lost.
+- **Human handoff + after-hours mode** — complex questions route to a real
+  person with context; after hours the assistant stays honest, keeps answering
+  and still captures the lead.
 - **Customise panel** — business name, greeting, accent colour, lead-capture
   and after-hours toggles, plus teach-it-a-new-FAQ (the assistant answers it
   immediately, and matching unanswered questions clear from the log).
@@ -32,7 +36,7 @@ best leads first.
 ## Tech
 
 Pure **HTML, CSS and JavaScript** — no framework, no build step, no
-dependencies, no network calls, no external images or fonts. The answer engine
+dependencies and no external images (Google Fonts with system-font fallback). The answer engine
 is rule-based intent matching; in production the same widget connects to an
 LLM trained on the business's own pages (RAG), with this flow as the safe
 fallback and the lead-scoring/dashboard layer unchanged.
