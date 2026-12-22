@@ -109,11 +109,11 @@ window.CHATFLOW_DATA = {
     }
   ],
   seedLeads: [
-    { name: "Emma Wilson", contact: "07700 900 461", business: "SmileCare Dental", service: "Teeth whitening", urgency: "This week", budget: "£200+", score: 88, when: "Today 09:12" },
-    { name: "James Carter", contact: "james.carter@example.com", business: "RapidFlow Plumbing", service: "Emergency call-out (first hour)", urgency: "Today", budget: "£100+", score: 92, when: "Today 08:47" },
-    { name: "Priya Shah", contact: "07700 900 238", business: "BrightClean Homes", service: "End of tenancy clean", urgency: "This week", budget: "£150–£200", score: 76, when: "Yesterday 19:03" },
-    { name: "Sophie Lane", contact: "sophie.lane@example.com", business: "Lumière Hair Studio", service: "Balayage", urgency: "This month", budget: "£100–£150", score: 58, when: "Yesterday 15:26" },
-    { name: "Tom Baker", contact: "07700 900 815", business: "BrightClean Homes", service: "Regular weekly clean (2 hrs)", urgency: "Just researching", budget: "Under £50", score: 34, when: "Yesterday 11:40" }
+    { name: "Emma Wilson", contact: "07700 900 461", business: "SmileCare Dental", service: "Teeth whitening", urgency: "This week", budget: "£200+", preferred: "Morning", status: "New", score: 88, when: "Today 09:12" },
+    { name: "James Carter", contact: "james.carter@example.com", business: "RapidFlow Plumbing", service: "Emergency call-out (first hour)", urgency: "Today", budget: "£100+", preferred: "Any time", status: "Contacted", score: 92, when: "Today 08:47" },
+    { name: "Priya Shah", contact: "07700 900 238", business: "BrightClean Homes", service: "End of tenancy clean", urgency: "This week", budget: "£150–£200", preferred: "Afternoon", status: "New", score: 76, when: "Yesterday 19:03" },
+    { name: "Sophie Lane", contact: "sophie.lane@example.com", business: "Lumière Hair Studio", service: "Balayage", urgency: "This month", budget: "£100–£150", preferred: "Evening", status: "Booked", score: 58, when: "Yesterday 15:26" },
+    { name: "Tom Baker", contact: "07700 900 815", business: "BrightClean Homes", service: "Regular weekly clean (2 hrs)", urgency: "Just researching", budget: "Under £50", preferred: "Morning", status: "Lost", score: 34, when: "Yesterday 11:40" }
   ],
   seedIntents: { Price: 14, Booking: 11, "Opening hours": 8, Location: 6, Services: 9, Other: 4 }
 };
